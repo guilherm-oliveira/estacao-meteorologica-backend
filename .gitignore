@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+
+# Logs
+*.log
+
+# Prisma
+prisma/dev.db
+prisma/*.db
+
+# Sistema
+.DS_Store
+Thumbs.db
