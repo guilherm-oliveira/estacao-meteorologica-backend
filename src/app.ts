@@ -1,9 +1,13 @@
 import express, { type Request, type Response } from 'express';
 import stationRoutes from './modules/stations/station.routes.js';
 import measurementRoutes from './modules/measurements/measurement.routes.js';
+import cors from 'cors'
 
 const app = express();
-const port = Number(process.env.PORT) || 3000;
+app.use(cors({
+  origin: "http://localhost:3000"
+}))
+const port = Number(process.env.PORT) || 3333;
 
 app.use(express.json());
 
