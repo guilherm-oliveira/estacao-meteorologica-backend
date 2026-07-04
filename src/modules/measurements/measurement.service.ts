@@ -31,29 +31,30 @@ async function listMeasurment({ estacao, initialDate, finalDate }: { estacao: st
     end.setDate(end.getDate() + 1);
   }
 
-  const count = prisma.measurement.count({
-    where: {
-      stationIdentifier: estacao
-    }
-  });
-
-  const measurements = prisma.measurement.findMany({
-    where: { 
-      stationIdentifier: estacao,
-      ...(initial || end) && {
-        measuredAt: {
-          gte: initial,
-          lte: end,
-        }
-      }
+  const dateFilter = (initial || end) && {
+    measuredAt: {
+      gte: initial,
+      lte: end,
     },
-    orderBy: { measuredAt: 'desc' }
-  });
+  };
+
+  const [count, measurements] = await Promise.all([
+    prisma.measurement.count({
+      where: { stationIdentifier: estacao },
+    }),
+    prisma.measurement.findMany({
+      where: {
+        stationIdentifier: estacao,
+        ...dateFilter,
+      },
+      orderBy: { measuredAt: 'desc' },
+    }),
+  ]);
 
   return {
-    ...measurements,
-    count: count
-  }
+    measurements,
+    count,
+  };
 }
 
 export const measurementService = {
