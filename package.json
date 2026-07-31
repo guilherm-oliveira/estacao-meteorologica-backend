@@ -8,7 +8,7 @@
   "main": "src/app.ts",
   "scripts": {
     "build": "prisma generate && tsc",
-    "start": "node dist/app.js",
+    "start": "npm run migrate:deploy && node dist/app.js",
     "dev": "tsx watch src/app.ts",
     "migrate:deploy": "prisma migrate deploy",
     "prisma:generate": "prisma generate"
