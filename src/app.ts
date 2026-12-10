@@ -5,7 +5,11 @@ import cors from 'cors'
 
 const app = express();
 app.use(cors({
-  origin: ["https://estacao-frontend.vercel.app", "http://localhost:3000"]
+  origin: [
+    "https://estacao-frontend.vercel.app",
+    /^https:\/\/estacao-frontend-.*\.vercel\.app$/,
+    "http://localhost:3000"
+  ]
 }))
 const port = Number(process.env.PORT) || 3333;
 
